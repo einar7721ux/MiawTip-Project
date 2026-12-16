@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengaturan - MiawTip.co</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Iceland&family=Jersey+10&family=Jersey+20&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="app-page" data-page="creator-settings">
+  <header class="sticky-header">
+    <div class="header-content login-header-content">
+      <a href="index.html" class="login-logo">MiawTip.co</a>
+      <nav class="login-nav"><a href="DashboardKreator.html" class="login-nav-link">Dashboard</a><a href="Profil.html" class="login-nav-button">Profil</a></nav>
+    </div>
+    <hr class="login-header-divider">
+  </header>
+  <main class="workspace">
+    <aside class="workspace-sidebar">
+      <p class="sidebar-title">Menu Kreator</p>
+      <a href="DashboardKreator.html" class="sidebar-link">Dashboard</a>
+      <a href="Profil.html" class="sidebar-link">Profil</a>
+      <a href="Riwayat.html" class="sidebar-link">Riwayat</a>
+      <a href="Pengaturan.html" class="sidebar-link active">Pengaturan</a>
+    </aside>
+    <section class="workspace-content narrow-content">
+      <div class="workspace-heading"><div><p class="page-eyebrow">Atur preferensi akun</p><h1>Pengaturan</h1></div></div>
+      <section class="content-panel">
+        <form id="settings-form" class="settings-form">
+          <h2>Notifikasi</h2>
+          <label class="setting-row"><span><strong>Notifikasi dukungan</strong><small>Tampilkan pemberitahuan saat ada dukungan baru.</small></span><input type="checkbox" name="notifications" checked></label>
+          <hr class="settings-divider">
+          <h2>Target dukungan</h2>
+          <p class="muted-text">Target umum ditampilkan di profil. Isi 0 untuk menyembunyikannya; target bertahap dapat dikelola di bawah.</p>
+          <div class="form-field"><label for="goal-amount">Target dukungan (Rp)</label><input type="number" id="goal-amount" name="goalAmount" min="0" max="1000000000" step="1000" placeholder="Contoh: 1000000" required></div>
+          <hr class="settings-divider">
+          <h2>Tema profil publik</h2>
+          <div class="form-field">
+            <label for="profile-theme">Pilih tema</label>
+            <select id="profile-theme" name="theme">
+              <option value="ocean">Ocean - biru</option>
+              <option value="sunset">Sunset - jingga</option>
+              <option value="mint">Mint - hijau</option>
+              <option value="lavender">Lavender - ungu</option>
+            </select>
+          </div>
+          <hr class="settings-divider">
+          <h2>Informasi pencairan dana</h2>
+          <div class="form-field"><label for="bank-name">Nama bank</label><input type="text" id="bank-name" name="bank" placeholder="Contoh: BCA"></div>
+          <div class="form-field"><label for="account-name">Nama pemilik rekening</label><input type="text" id="account-name" name="accountName" placeholder="Nama sesuai rekening"></div>
+          <div class="form-field"><label for="account-number">Nomor rekening</label><input type="text" id="account-number" name="accountNumber" inputmode="numeric" autocomplete="off" placeholder="Masukkan nomor rekening"></div>
+          <button type="submit" class="primary-action">Simpan Pengaturan</button>
+          <p class="form-success" id="settings-success" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="content-panel">
+        <form id="goal-form" class="settings-form">
+          <h2>Target dukungan bertahap</h2>
+          <p class="muted-text">Buat hingga 5 target. Supporter memilih target yang ingin didukung; progres tiap target dihitung terpisah.</p>
+          <input type="hidden" name="goalId">
+          <div class="form-field"><label for="milestone-title">Nama target</label><input type="text" id="milestone-title" name="title" maxlength="80" placeholder="Contoh: Beli mikrofon" required></div>
+          <div class="form-field"><label for="milestone-amount">Nominal target (Rp)</label><input type="number" id="milestone-amount" name="amount" min="1000" max="1000000000" step="1000" required></div>
+          <div class="button-row">
+            <button type="submit" class="primary-action" id="goal-submit">Tambah target</button>
+            <button type="button" class="secondary-action" id="goal-cancel-edit" hidden>Batal edit</button>
+          </div>
+          <p class="form-success" id="goal-success" role="status" aria-live="polite"></p>
+        </form>
+        <ul id="creator-goals" class="creator-goals-list" aria-label="Daftar target bertahap">
+          <li class="empty-state">Memuat target...</li>
+        </ul>
+      </section>
+      <section class="content-panel">
+        <form id="password-form" class="settings-form">
+          <h2>Keamanan akun</h2>
+          <p class="muted-text">Reset password melalui email belum tersedia karena layanan email belum dikonfigurasi. Ganti password di sini saat Anda masih login.</p>
+          <div class="form-field"><label for="current-password">Password saat ini</label><input type="password" id="current-password" name="currentPassword" autocomplete="current-password" required></div>
+          <div class="form-field"><label for="new-password">Password baru</label><input type="password" id="new-password" name="newPassword" minlength="10" maxlength="128" autocomplete="new-password" required></div>
+          <div class="form-field"><label for="confirm-password">Konfirmasi password baru</label><input type="password" id="confirm-password" name="passwordConfirmation" minlength="10" maxlength="128" autocomplete="new-password" required></div>
+          <button type="submit" class="primary-action">Ganti Password</button>
+          <p class="form-success" id="password-success" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </section>
+  </main>
+  <div class="modal fade" id="delete-goal-modal" tabindex="-1" aria-labelledby="delete-goal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="delete-goal-title">Hapus target?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <p>Anda yakin ingin menghapus target <strong id="delete-goal-name"></strong>?</p>
+          <p class="mb-0">Dukungan yang sudah tercatat tidak akan dihapus.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-danger" id="confirm-delete-goal">Hapus target</button>
+        </div>
+      </div>
+    </div>
+  </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

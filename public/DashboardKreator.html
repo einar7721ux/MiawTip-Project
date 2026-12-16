@@ -7,12 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Iceland&family=Jersey+10&family=Jersey+20&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body class="app-page" data-page="creator-dashboard">
   <header class="sticky-header">
     <div class="header-content login-header-content">
-      <a href="LandingPage.html" class="login-logo">MiawTip.co</a>
+      <a href="index.html" class="login-logo">MiawTip.co</a>
       <nav class="login-nav"><a href="Profil.html" class="login-nav-link">Profil</a><a href="Pengaturan.html" class="login-nav-button">Pengaturan</a></nav>
     </div>
     <hr class="login-header-divider">
@@ -28,27 +29,39 @@
     <section class="workspace-content">
       <div class="workspace-heading">
         <div><p class="page-eyebrow">Ringkasan akun</p><h1>Dashboard Kreator</h1></div>
-        <a href="Donasi.html" class="small-action">Lihat halaman donasi</a>
+        <div class="profile-actions">
+          <a href="#" id="public-profile-link" class="small-action">Lihat halaman publik</a>
+          <button type="button" id="copy-profile-link" class="secondary-action">Salin tautan profil</button>
+          <span id="profile-link-status" class="muted-text" role="status" aria-live="polite"></span>
+        </div>
       </div>
       <div class="summary-grid">
         <article class="summary-card"><p>Total sawer</p><strong data-dashboard="total">Rp0</strong><span data-dashboard="count">0 dukungan</span></article>
         <article class="summary-card"><p>Top supporter</p><strong class="summary-supporter" data-dashboard="top">Belum ada</strong><span data-dashboard="top-total">Belum ada dukungan</span></article>
         <article class="summary-card"><p>Rata-rata donasi</p><strong data-dashboard="average">Rp0</strong><span>Per dukungan</span></article>
       </div>
+      <section class="content-panel goal-summary-panel">
+        <div class="panel-heading"><h2>Target dukungan</h2><a href="Pengaturan.html">Atur target</a></div>
+        <div class="goal-heading"><strong data-dashboard="goal-total">Belum diatur</strong><span data-dashboard="goal-progress"></span></div>
+        <progress id="dashboard-goal-progress" value="0" max="1">0%</progress>
+        <p class="muted-text">Hanya pembayaran demo yang selesai dihitung. Tidak ada pembayaran sungguhan.</p>
+      </section>
       <section class="content-panel">
         <div class="panel-heading"><h2>Riwayat terbaru</h2><a href="Riwayat.html">Lihat semua</a></div>
         <div class="table-scroll">
           <table class="data-table">
-            <thead><tr><th>Supporter</th><th>Pesan</th><th>Tanggal</th><th>Nominal</th></tr></thead>
-            <tbody id="dashboard-history"><tr><td colspan="4" class="empty-state">Belum ada dukungan. Riwayat demo akan muncul setelah donasi dicatat.</td></tr></tbody>
+            <thead><tr><th>Supporter</th><th>Pesan</th><th>Tanggal</th><th>Nominal</th><th>Status</th></tr></thead>
+            <tbody id="dashboard-history"><tr><td colspan="4" class="empty-state">Memuat riwayat dukungan...</td></tr></tbody>
           </table>
         </div>
       </section>
       <section class="content-panel">
         <div class="panel-heading"><h2>Top supporter</h2><a href="Riwayat.html">Buka riwayat</a></div>
-        <ol class="top-supporter-list" id="top-supporters"><li class="empty-state">Belum ada supporter.</li></ol>
+        <ol class="top-supporter-list" id="top-supporters"><li class="empty-state">Memuat supporter...</li></ol>
       </section>
     </section>
   </main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>

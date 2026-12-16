@@ -7,12 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Iceland&family=Jersey+10&family=Jersey+20&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body class="app-page" data-page="creator-profile">
   <header class="sticky-header">
     <div class="header-content login-header-content">
-      <a href="LandingPage.html" class="login-logo">MiawTip.co</a>
+      <a href="index.html" class="login-logo">MiawTip.co</a>
       <nav class="login-nav"><a href="DashboardKreator.html" class="login-nav-link">Dashboard</a><a href="Pengaturan.html" class="login-nav-button">Pengaturan</a></nav>
     </div>
     <hr class="login-header-divider">
@@ -29,17 +30,19 @@
       <div class="workspace-heading"><div><p class="page-eyebrow">Kelola halaman kreator</p><h1>Profil</h1></div></div>
       <section class="content-panel">
         <form id="profile-form" class="profile-form">
-          <div class="profile-avatar"><img src="gambar/Profil.jpeg" alt="Ikon profil kreator"></div>
+          <div class="profile-avatar"><img src="assets/images/Profil.jpeg" alt="Ikon profil kreator"></div>
           <p class="muted-text profile-image-note">Foto profil kreator.</p>
-          <div class="form-field"><label for="profile-name">Nama kreator</label><input type="text" id="profile-name" name="name" required></div>
-          <div class="form-field"><label for="profile-username">Username</label><input type="text" id="profile-username" name="username" required></div>
+          <div class="form-field"><label for="profile-name">Nama kreator</label><input type="text" id="profile-name" name="fullName" minlength="2" maxlength="80" required></div>
+          <div class="form-field"><label for="profile-username">Username</label><input type="text" id="profile-username" name="username" pattern="[A-Za-z0-9_]{3,30}" minlength="3" maxlength="30" required></div>
           <div class="form-field"><label for="profile-bio">Tentang saya</label><textarea id="profile-bio" name="bio" rows="4" placeholder="Ceritakan sedikit tentang dirimu"></textarea></div>
-          <p class="profile-link">Link donasi: <strong>MiawTip.co/u/<span data-profile="username"></span></strong></p>
+          <p class="profile-link">Link profil publik: <strong><a id="public-profile-link" href="#">MiawTip.co/u/<span data-profile="username"></span></a></strong></p>
           <button type="submit" class="primary-action">Simpan Profil</button>
-          <p class="form-success" id="profile-success" role="status"></p>
+          <p class="form-success" id="profile-success" role="status" aria-live="polite"></p>
         </form>
       </section>
     </section>
   </main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>

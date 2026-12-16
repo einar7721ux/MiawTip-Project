@@ -1,0 +1,5 @@
+Options -Indexes
+RewriteEngine On
+RewriteBase /MiawTip/public/
+RewriteRule ^api/(.*)$ api/index.php?route=$1 [QSA,L]
+RewriteRule ^u/([A-Za-z0-9_]{3,30})/?$ PublicProfile.html?username=$1 [QSA,L,R=302]

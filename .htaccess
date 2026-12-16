@@ -1,0 +1,6 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(?:app|database|\.git)(?:/|$) - [F,L,NC]
+<FilesMatch "^(?:\..*|.*\.(?:log|bat|md))$">
+  Require all denied
+</FilesMatch>

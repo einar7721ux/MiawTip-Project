@@ -7,12 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Iceland&family=Jersey+10&family=Jersey+20&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body class="app-page" data-page="donation-history">
   <header class="sticky-header">
     <div class="header-content login-header-content">
-      <a href="LandingPage.html" class="login-logo">MiawTip.co</a>
+      <a href="index.html" class="login-logo">MiawTip.co</a>
       <nav class="login-nav"><a href="DashboardKreator.html" class="login-nav-link">Dashboard</a><a href="Profil.html" class="login-nav-button">Profil</a></nav>
     </div>
     <hr class="login-header-divider">
@@ -28,15 +29,17 @@
     <section class="workspace-content">
       <div class="workspace-heading"><div><p class="page-eyebrow">Semua dukungan yang diterima</p><h1>Riwayat Donasi</h1></div></div>
       <section class="content-panel">
-        <div class="panel-heading"><h2>Semua transaksi demo</h2><span id="history-count" class="muted-text">0 donasi</span></div>
+        <div class="panel-heading"><h2>Semua transaksi demo</h2><span id="history-count" class="muted-text">Memuat...</span></div>
         <div class="table-scroll">
           <table class="data-table">
-            <thead><tr><th>Supporter</th><th>Pesan</th><th>Metode</th><th>Tanggal</th><th>Nominal</th></tr></thead>
-            <tbody id="full-history"><tr><td colspan="5" class="empty-state">Belum ada riwayat donasi.</td></tr></tbody>
+            <thead><tr><th>Supporter</th><th>Pesan</th><th>Metode</th><th>Tanggal</th><th>Nominal</th><th>Status</th><th>Visibilitas pesan</th></tr></thead>
+            <tbody id="full-history"><tr><td colspan="7" class="empty-state">Memuat riwayat donasi...</td></tr></tbody>
           </table>
         </div>
       </section>
     </section>
   </main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>

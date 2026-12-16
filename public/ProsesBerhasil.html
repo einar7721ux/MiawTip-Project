@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donasi Berhasil - MiawTip.co</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Iceland&family=Jersey+10&family=Jersey+20&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body class="app-page" data-page="donation-success">
+  <header class="sticky-header">
+    <div class="header-content login-header-content">
+      <a href="index.html" class="login-logo">MiawTip.co</a>
+      <nav class="login-nav"><a href="DashboardKreator.html" class="login-nav-link">Dashboard</a></nav>
+    </div>
+    <hr class="login-header-divider">
+  </header>
+  <main class="form-page">
+    <section class="success-card">
+      <div class="success-mark" aria-hidden="true">✓</div>
+      <p class="page-eyebrow">Terima kasih sudah mendukung</p>
+      <h1 id="payment-result-title">Status pembayaran</h1>
+      <p class="muted-text" id="payment-result-description">Memuat status...</p>
+      <article id="appreciation-card" class="appreciation-card" aria-label="Kartu apresiasi dukungan" hidden>
+        <p class="page-eyebrow">Kartu apresiasi</p>
+        <p class="appreciation-message">Saya mendukung <strong data-success="creator">kreator</strong> di MiawTip.co!</p>
+        <div class="success-amount" data-success="amount">Memuat...</div>
+        <p class="success-recipient">Terima kasih telah mendukung kreator favoritmu.</p>
+      </article>
+      <button type="button" id="share-appreciation-card" class="primary-action" disabled>Bagikan kartu apresiasi</button>
+      <p id="appreciation-share-status" class="form-success" role="status" aria-live="polite"></p>
+      <p class="demo-note">Status ini merupakan simulasi lokal. Tidak ada pembayaran uang sungguhan.</p>
+      <a href="index.html" class="primary-action success-link">Kembali ke beranda</a>
+    </section>
+  </main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
